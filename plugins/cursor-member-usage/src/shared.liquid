@@ -43,7 +43,7 @@ on the larger panel. {%- endcomment -%}
 {% assign name_parts = usage.name | split: ' ' %}
 {% capture initials %}{% for p in name_parts limit: 2 %}{{ p | slice: 0, 1 }}{% endfor %}{% endcapture %}
 <div class="flex flex--row flex--center-y gap--base w--full cmu-divider pb--2">
-  <div class="cmu-avatar">{{ initials | upcase }}</div>
+  <div class="cmu-avatar"><span class="title title--base lg:title--xlarge">{{ initials | upcase }}</span></div>
   <div class="flex flex--col gap--xsmall stretch-x cmu-left cmu-min0">
     <span class="title title--base cmu-wrap">{{ usage.name }}</span>
     <span class="label label--small cmu-wrap">{{ usage.email }} &middot; {{ usage.totalFastRequests | number_with_delimiter }} fast req</span>
@@ -128,13 +128,13 @@ on the larger panel. {%- endcomment -%}
     border: 2px solid currentColor;
     border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 22px; line-height: 1;
+    font-weight: 700; line-height: 1;
   }
   /* The framework's .progress-bar owns its own track. These model rows are
      standalone bars, so they carry their own. */
   .cmu-track { height: 10px; border: 1.5px solid currentColor; }
   .cmu-fill { height: 100%; background: currentColor; }
   /* screen--lg is the larger TRMNL X panel. */
-  .screen--lg .cmu-avatar { width: 96px; height: 96px; font-size: 44px; }
+  .screen--lg .cmu-avatar { width: 96px; height: 96px; }
   .screen--lg .cmu-track { height: 18px; }
 </style>
